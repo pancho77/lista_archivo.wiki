@@ -14,25 +14,24 @@ lista iniclista()
 
 int inslista(lista *l,int valor)
 {
-	pnodo aux_nodo;
-	lista aux;
-	aux_nodo=(pnodo)malloc(sizeof(struct nodo));
-	aux_nodo->anterior=aux_nodo->siguiente=NULL;
-	aux_nodo->info=valor;
+	pnodo nuevo_nodo;
+	pnodo aux1, aux2;
+	nuevo_nodo=(pnodo)malloc(sizeof(struct nodo));
+	nuevo_nodo->anterior=nuevo_nodo->siguiente=NULL;
+	nuevo_nodo->info=valor;
 	
+	aux1=*l;
 	if((*l)==NULL)
 	{
-		return 0;
+		(*l)=nuevo_nodo;
+		nuevo_nodo->siguiente=aux1;
 	}
 	else
 	{
-		aux=*l;
-		while(aux->siguiente!=NULL)
-		{
-			aux=aux->siguiente;
-		}
-		aux->siguiente=aux_nodo;
-		aux_nodo->anterior=aux;
+		aux2=aux1;
+		aux1=aux1->siguiente;
+		aux2->siguiente=nuevo_nodo;
+		nuevo_nodo->siguiente=aux1;
 	}
 	return 1;
 }
@@ -42,7 +41,7 @@ void imprimirlista(lista l)
 	aux=l;
 	printf("\n\n Lista\n\n");
 	while(aux!=NULL){
-		printf("\n valor = %i\n",aux->info);
+		printf("\n[%i]\n",aux->info);
 		aux=aux->siguiente;
 	}
 }
@@ -106,6 +105,7 @@ void main()
 	
 	crear_archivo(&l);
 	inslista(&l,3);
+	inslista(&l,5);
 	imprimirlista(l);
 	
 	
