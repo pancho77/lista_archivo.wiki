@@ -1,10 +1,7 @@
-Welcome to the lista_archivo wiki!
-
 #include<stdio.h>
 #include<stdlib.h>
 
-typedef struct nodo
-{
+typedef struct nodo{
 	struct nodo *anterior;
 	int info;
 	struct nodo *siguiente;
@@ -14,7 +11,8 @@ lista iniclista()
 {
 	return(NULL);
 }
-void inslista(lista *l,int valor)
+
+int inslista(lista *l,int valor)
 {
 	pnodo aux_nodo;
 	lista aux;
@@ -22,20 +20,21 @@ void inslista(lista *l,int valor)
 	aux_nodo->anterior=aux_nodo->siguiente=NULL;
 	aux_nodo->info=valor;
 	
-	if(*l==NULL)
+	if((*l)==NULL)
 	{
-		*l=aux_nodo;
+		return 0;
 	}
 	else
 	{
 		aux=*l;
-		while(aux->siguiente==NULL)
+		while(aux->siguiente!=NULL)
 		{
 			aux=aux->siguiente;
 		}
 		aux->siguiente=aux_nodo;
 		aux_nodo->anterior=aux;
 	}
+	return 1;
 }
 void imprimirlista(lista l)
 {
@@ -65,7 +64,7 @@ void eliminarlista(lista *l)
 	}
 }
 
-int tam_lista(lista* l){
+int tam_lista(lista l){
 	lista aux;
 	aux=l;
 	int cont=0;
@@ -81,43 +80,33 @@ void crear_archivo(lista *l)
 	FILE *archivo;
 	char nombre[10]="datos.txt";
 	archivo=fopen(nombre,"w");
-	int tam;
+	int tam,unEntero;
+	lista aux=*l;
 	
 	if(archivo!=NULL)
 	{
 		printf("Archivo creado con exito \n");
 	}
 	printf("%s Archivo",nombre);
-	fclose(archivo);
-	
-	tam=tam_lista(&l);
+		
+	//tam=tam_lista(&l);
 	
 	while(aux!=NULL){
-
+        unEntero=aux->info;
 		fwrite(&unEntero,1,sizeof(int),archivo);
+		aux=aux->siguiente;
 	}
-	
-
-		
+	fclose(archivo);
 }
-
-leer_lista();
 
 void main()
 {
 	lista l;
 	l=iniclista();
 	
-	crear_archivo();
+	crear_archivo(&l);
 	inslista(&l,3);
 	imprimirlista(l);
-	inslista(&l,5);
-	imprimirlista(l);
-	inslista(&l,7);
-	imprimirlista(l);
-	inslista(&l,9);
-	imprimirlista(l);
 	
-
 	
 }
